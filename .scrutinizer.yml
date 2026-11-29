@@ -1,0 +1,23 @@
+build:
+  environment:
+    php: '8.2'
+  dependencies:
+    before:
+      - composer install --no-interaction --prefer-dist
+  tests:
+    override:
+      - php vendor/bin/phpunit --configuration phpunit.xml
+
+checks:
+  php:
+    code_rating: true
+    duplication: true
+
+filter:
+  paths: [src/]
+
+tools:
+  php_mess_detector: false
+  php_cpd: false
+  php_pdepend: false
+  sensiolabs_security_checker: false

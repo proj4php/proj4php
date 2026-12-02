@@ -1,0 +1,19 @@
+build:
+  environment:
+    php:
+      version: 8.3
+
+  dependencies:
+    after:
+      - composer global require squizlabs/php_codesniffer:^3.11
+
+  nodes:
+    analysis:
+      tests:
+        override:
+          - php-scrutinizer-run
+
+tools:
+  php_code_sniffer:
+    enabled: true
+    command: ~/.composer/vendor/bin/phpcs

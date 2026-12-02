@@ -1,0 +1,15 @@
+build:
+  environment:
+    php:
+      version: 8.3
+
+  nodes:
+    analysis:
+      tests:
+        override:
+          - php-scrutinizer-run
+
+tools:
+  php_code_sniffer:
+    enabled: true
+    version: "3.11.2"

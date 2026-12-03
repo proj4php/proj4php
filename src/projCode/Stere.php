@@ -72,7 +72,7 @@ class Stere
         $this->phits = $this->lat_ts;
         $t = abs($this->lat0);
 
-        if (abs(abs($t) - Common::HALF_PI) < Common::EPSLN) {
+        if (abs($t - Common::HALF_PI) < Common::EPSLN) {
             $this->mode = $this->lat0 < 0. ? $this->S_POLE : $this->N_POLE;
         } else {
             $this->mode = $t > Common::EPSLN ? $this->OBLIQ : $this->EQUIT;

@@ -68,6 +68,9 @@ class ProjectionFixesTest extends TestCase
         // the centre itself came back as (0, 0) (gnom used $this->phic0, laea $this->phi0)
         $this->inverse('+proj=gnom +lat_0=45 +lon_0=10', self::SPHERE, 0, 0, 10, 45);
         $this->inverse('+proj=laea +lat_0=45 +lon_0=10', self::SPHERE, 0, 0, 10, 45);
+        // the ellipsoidal laea centre came back as longitude 0 instead of lon_0
+        $this->inverse('+proj=laea +lat_0=45 +lon_0=10', '+ellps=WGS84', 0, 0, 10, 45);
+        $this->inverse('+proj=laea +lat_0=90 +lon_0=10', '+ellps=WGS84', 0, 0, 10, 90);
         // polar laea rejected points on the equator (it tested phi + phi0, with phi0 unset)
         $this->forward('+proj=laea +lat_0=90', self::SPHERE, 30, 0, 4510023.9240368214, -7811590.5797829349);
     }

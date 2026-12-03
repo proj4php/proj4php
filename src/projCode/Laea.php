@@ -333,7 +333,7 @@ class Laea
                     $rho = sqrt($x * $x + $y * $y);
 
                     if ($rho < Common::EPSLN) {
-                        $p->x = 0.;
+                        $p->x = $this->long0;
                         $p->y = $this->lat0;
                         return $p;
                     }
@@ -358,7 +358,7 @@ class Laea
                     $q = ($x * $x + $y * $y);
 
                     if (!$q) {
-                        $p->x = 0.;
+                        $p->x = $this->long0;
                         $p->y = $this->lat0;
                         return $p;
                     }

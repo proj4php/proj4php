@@ -131,7 +131,7 @@ class Merc
         $y = $p->y - $this->y0;
 
         if ($this->sphere) {
-            $lat = Common::HALF_PI - 2.0 * atan(exp(-$y / $this->a * $this->k0));
+            $lat = Common::HALF_PI - 2.0 * atan(exp(-$y / ($this->a * $this->k0)));
         } else {
             $ts = exp(-$y / ($this->a * $this->k0));
             $lat = Common::phi2z($this->e, $ts);

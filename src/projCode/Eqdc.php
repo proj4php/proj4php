@@ -76,8 +76,8 @@ class Eqdc
         // Place parameters in static storage for common use
 
         if (!isset($this->mode)) {
-            //chosen default mode
-            $this->mode = 0;
+            // format B (two standard parallels) as soon as the second one is given
+            $this->mode = isset($this->lat2) ? 1 : 0;
         }
 
         $this->temp = $this->b / $this->a;
